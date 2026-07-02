@@ -87,7 +87,7 @@ export const config = convict({
     },
     format: {
       doc: 'Format to output logs in.',
-      format: ['ecs', 'pino-pretty'],
+      format: ['ecs', 'json', 'pino-pretty'],
       default: isProduction ? 'ecs' : 'pino-pretty',
       env: 'LOG_FORMAT'
     },
@@ -213,6 +213,47 @@ export const config = convict({
       format: String,
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
+    }
+  },
+  auth: {
+    hubOrigin: {
+      doc: 'Public origin for the coordinating hub',
+      format: String,
+      default: 'http://localhost:3000',
+      env: 'HUB_ORIGIN'
+    },
+    hubJwt: {
+      cookieName: {
+        doc: 'Cookie name that carries the hub-issued JWT',
+        format: String,
+        default: 'livestock_hub_jwt',
+        env: 'HUB_JWT_COOKIE_NAME'
+      },
+      secret: {
+        doc: 'Shared secret used to sign and verify hub-issued JWTs',
+        format: String,
+        default: 'local-dev-hub-jwt-signing-secret-please-change-1234567890',
+        env: 'HUB_JWT_SECRET',
+        sensitive: true
+      },
+      ttlSeconds: {
+        doc: 'Hub-issued JWT time to live in seconds',
+        format: Number,
+        default: 14400,
+        env: 'HUB_JWT_TTL_SECONDS'
+      },
+      issuer: {
+        doc: 'Issuer claim for the hub-issued JWT',
+        format: String,
+        default: 'http://localhost:3000',
+        env: 'HUB_JWT_ISSUER'
+      },
+      audience: {
+        doc: 'Audience claim for the hub-issued JWT',
+        format: String,
+        default: 'livestock-spokes',
+        env: 'HUB_JWT_AUDIENCE'
+      }
     }
   }
 })
