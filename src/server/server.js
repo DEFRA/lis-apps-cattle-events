@@ -1,3 +1,4 @@
+/** @import { Server } from '@hapi/hapi' */
 import path from 'path'
 import hapi from '@hapi/hapi'
 import Scooter from '@hapi/scooter'
@@ -16,6 +17,9 @@ import { secureContext } from '@defra/hapi-secure-context'
 import { contentSecurityPolicy } from './plugins/content-security-policy.js'
 import { metrics } from '@defra/cdp-metrics'
 
+/**
+ * @returns {Promise<Server>}
+ */
 export async function createServer() {
   setupProxy()
   const server = hapi.server({

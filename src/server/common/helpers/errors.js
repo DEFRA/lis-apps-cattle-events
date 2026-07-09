@@ -1,3 +1,4 @@
+/** @import { Request, ResponseToolkit, Lifecycle } from '@hapi/hapi' */
 import { statusCodes } from '../constants/status-codes.js'
 
 function statusCodeMessage(statusCode) {
@@ -15,6 +16,11 @@ function statusCodeMessage(statusCode) {
   }
 }
 
+/**
+ * @param {Request} request
+ * @param {ResponseToolkit} h
+ * @returns {Lifecycle.ReturnValue}
+ */
 export function catchAll(request, h) {
   const { response } = request
 
