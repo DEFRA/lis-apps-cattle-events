@@ -1,3 +1,4 @@
+/** @import { Request } from '@hapi/hapi' */
 import path from 'node:path'
 import { readFileSync } from 'node:fs'
 
@@ -14,12 +15,16 @@ const manifestPath = path.join(
 
 let viteManifest
 
+/**
+ * @param {Request} [request]
+ * @returns {object}
+ */
 export function context(request) {
   if (config.get('isProduction') && !viteManifest) {
     try {
       viteManifest = JSON.parse(readFileSync(manifestPath, 'utf-8'))
     } catch (error) {
-      logger.error(`Vite ${path.basename(manifestPath)} not found`)
+      logger.error(error, `Vite ${path.basename(manifestPath)} not found`)
     }
   }
 

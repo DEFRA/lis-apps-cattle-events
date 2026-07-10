@@ -5,6 +5,10 @@ import { createLogger } from '../logging/logger.js'
 import { buildRedisClient } from '../redis-client.js'
 import { config } from '#/config/config.js'
 
+/**
+ * @param {string} engine
+ * @returns {CatboxRedis | CatboxMemory}
+ */
 export function getCacheEngine(engine) {
   const logger = createLogger()
 

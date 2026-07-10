@@ -7,6 +7,8 @@ import { createLogger } from './logging/logger.js'
  *
  * Local development - 1 Redis instance
  * Environments - Elasticache / Redis Cluster with username and password
+ * @param {object} redisConfig
+ * @returns {Redis | Cluster}
  */
 export function buildRedisClient(redisConfig) {
   const logger = createLogger()
