@@ -1,6 +1,9 @@
 import inert from '@hapi/inert'
-import { createAuthGuard, getHubJwtCookieOptions } from '@livestock/ui-services/auth'
-import { createModuleAccessGuard } from '@livestock/ui-services/module-access'
+import {
+  createAuthGuard,
+  createModuleAccessGuard,
+  getHubJwtCookieOptions
+} from '@livestock/hubs-infra-access/auth'
 
 import { home } from '../routes/home/index.js'
 import { about } from '../routes/about/index.js'
