@@ -45,5 +45,7 @@ export default defineConfig({
     lightningcss: { errorRecovery: true }
   },
   // Dev server
-  server: {}
+  server: {
+    allowedHosts: ['front-office.lis.defra', 'back-office.lis.defra']
+  }
 })
