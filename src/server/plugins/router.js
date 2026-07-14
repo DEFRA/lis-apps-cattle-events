@@ -1,6 +1,9 @@
 import inert from '@hapi/inert'
-import { createAuthGuard, getHubJwtCookieOptions } from '@livestock/ui-services/auth'
-import { createModuleAccessGuard } from '@livestock/ui-services/module-access'
+import {
+  createAuthGuard,
+  createModuleAccessGuard,
+  getHubJwtCookieOptions
+} from '@livestock/hubs-infra-access/auth'
 
 import { home } from '../routes/home/index.js'
 import { about } from '../routes/about/index.js'
@@ -18,6 +21,7 @@ const authGuard = createAuthGuard({
   }),
   assetPath: config.get('assetPath'),
   port: config.get('port'),
+  basePath: config.get('basePath'),
   secret: config.get('auth.hubJwt.secret'),
   issuer: config.get('auth.hubJwt.issuer'),
   audience: config.get('auth.hubJwt.audience')

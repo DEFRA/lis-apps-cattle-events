@@ -35,6 +35,12 @@ export const config = convict({
     default: 3000,
     env: 'PORT'
   },
+  basePath: {
+    doc: 'Public mount path for the application behind the front-office hub.',
+    format: String,
+    default: '/cattle/events',
+    env: 'BASE_PATH'
+  },
   staticCacheTimeout: {
     doc: 'Static cache timeout in milliseconds',
     format: Number,
@@ -219,7 +225,7 @@ export const config = convict({
     hubOrigin: {
       doc: 'Public origin for the coordinating hub',
       format: String,
-      default: 'http://localhost:3000',
+      default: 'https://front-office.lis.defra',
       env: 'HUB_ORIGIN'
     },
     hubJwt: {
@@ -245,7 +251,7 @@ export const config = convict({
       issuer: {
         doc: 'Issuer claim for the hub-issued JWT',
         format: String,
-        default: 'http://localhost:3000',
+        default: 'https://front-office.lis.defra',
         env: 'HUB_JWT_ISSUER'
       },
       audience: {
