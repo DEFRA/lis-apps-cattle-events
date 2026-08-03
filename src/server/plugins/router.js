@@ -13,7 +13,7 @@ import { config } from '#/config/config.js'
 import { moduleAccess } from '../../../module-access.js'
 
 const authGuard = createAuthGuard({
-  hubOrigin: config.get('auth.hubOrigin'),
+  hubOrigins: config.get('auth.hubOrigins'),
   cookieName: config.get('auth.hubJwt.cookieName'),
   cookieOptions: getHubJwtCookieOptions({
     ttlSeconds: config.get('auth.hubJwt.ttlSeconds'),
@@ -23,7 +23,6 @@ const authGuard = createAuthGuard({
   port: config.get('port'),
   basePath: config.get('basePath'),
   secret: config.get('auth.hubJwt.secret'),
-  issuer: config.get('auth.hubJwt.issuer'),
   audience: config.get('auth.hubJwt.audience')
 })
 

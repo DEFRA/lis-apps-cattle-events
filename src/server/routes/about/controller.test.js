@@ -18,7 +18,7 @@ async function createHubJwt(permissions = ['lis-perm-cattle-read']) {
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject('test-user')
-    .setIssuer(config.get('auth.hubJwt.issuer'))
+    .setIssuer(config.get('auth.hubOrigins')[0])
     .setAudience(config.get('auth.hubJwt.audience'))
     .setIssuedAt()
     .setExpirationTime('1h')
